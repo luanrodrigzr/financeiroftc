@@ -71,7 +71,7 @@
   }
   body.step1 header.top { margin-bottom: 28px; }
 
-  .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
   @media (max-width: 760px) { .columns { grid-template-columns: 1fr; } }
 
   .column-heading {
@@ -151,7 +151,7 @@
   .box.theme-pink .sublist .add-btn:hover { background: var(--pink); color: #fff; }
   .sub-row { display: flex; gap: 6px; margin-bottom: 6px; align-items: center; }
   .sub-row .desc-input { flex: 1; }
-  .sub-row .value-input { width: 135px; text-align: right; }
+  .sub-row .value-input { width: 160px; text-align: right; }
   .sub-row .remove-btn { border: none; background: transparent; color: var(--pink); font-size: 1.05rem; cursor: pointer; padding: 2px 6px; }
   .sub-row .remove-btn:disabled { color: var(--pink); opacity: 0.35; cursor: not-allowed; }
 
@@ -232,7 +232,11 @@
   .ofx-manual-field[hidden], .ofx-file-field[hidden], .ofx-add-btn[hidden] { display: none !important; }
   .import-log-manual { color: var(--muted); font-size: 0.72rem; }
   #step3-container .hint { font-size: 0.78rem; color: var(--muted); margin: 4px 0 10px; }
-  #ofx-status-msg { font-size: 0.82rem; min-height: 1.1em; margin-bottom: 6px; }
+  .ofx-bank-detect { font-weight: bold; color: var(--blue) !important; margin-bottom: 0 !important; }
+  .ofx-bank-detect.not-found { color: var(--wine) !important; }
+  .ofx-bank-detect[hidden] { display: none; }
+  #ofx-status-msg { font-size: 0.82rem; margin: 0 0 10px; }
+  #ofx-status-msg:empty { display: none; }
   #ofx-status-msg.error { color: var(--wine); }
   #ofx-status-msg.success { color: var(--blue); }
 
@@ -355,42 +359,146 @@
   }
 
   button.confirm-pending { background: var(--pink); color: #fff; border-color: var(--pink); }
+
+  /* ---- Tela inicial (etapa 0) ---- */
+  body:not(.step0) #home { display: none; }
+  body.step0 header.top,
+  body.step0 .intro-step1,
+  body.step0 #step1-box-container,
+  body.step0 #step1-obs-container,
+  body.step0 #step1-cofre-container,
+  body.step0 .columns,
+  body.step0 #saldo-geral-container,
+  body.step0 #step3-container,
+  body.step0 #actions-step1,
+  body.step0 #actions-step2,
+  body.step0 #actions-step3 { display: none; }
+  #home { max-width: 560px; margin: 28px auto 0; }
+  .home-brand { text-align: center; margin-bottom: 18px; }
+  .home-logo { max-width: 260px; max-height: 80px; background: #fff; border-radius: 8px; padding: 6px; }
+  .home-brand h1 { margin: 14px 0 0; font-size: 1.5rem; }
+  .home-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+  .home-greeting { margin: 0 0 16px; font-size: 1.15rem; font-weight: bold; }
+  .home-label { font-size: 0.88rem; color: var(--text); margin-bottom: 6px; }
+  #home select { font-size: 1rem; padding: 10px; margin-bottom: 18px; }
+  .home-buttons { display: grid; gap: 12px; }
+  .home-btn {
+    display: flex; align-items: center; gap: 12px; width: 100%; padding: 16px 18px; border: none; border-radius: 10px;
+    background: var(--blue); color: #fff; font-size: 1.02rem; font-weight: bold; font-family: inherit; cursor: pointer; text-align: left;
+  }
+  .home-btn-pink { background: var(--pink); }
+  .home-btn svg { width: 26px; height: 26px; flex-shrink: 0; }
+  .home-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .home-block-msg { margin: 10px 0 0; font-size: 0.82rem; color: var(--wine); font-weight: bold; }
+  .home-block-msg[hidden] { display: none; }
+  .home-footer { display: flex; justify-content: flex-end; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+  .home-footer button { padding: 9px 14px; }
+
+  /* ---- Cabeçalho das telas de relatório ---- */
+  .header-fields { justify-content: space-between; align-items: flex-end; }
+  .header-fields .header-date { flex: 0 0 190px; min-width: 170px; }
+  .header-loja-name { font-size: 1.05rem; font-weight: bold; padding: 6px 0; }
+  body.step1 .header-date-anterior,
+  body.step2 .header-date-hoje,
+  body.step3 .header-date-hoje { display: none; }
+
+  /* ---- Avisos ---- */
+  .block-warning, #ofx-date-warning {
+    background: var(--wine); color: #fff; font-size: 0.85rem; font-weight: bold; border-radius: 8px; padding: 10px 14px;
+  }
+  .block-warning { flex-basis: 100%; }
+  .block-warning[hidden], #ofx-date-warning[hidden] { display: none; }
+  #ofx-date-warning { margin-bottom: 10px; }
+  button:disabled.pdf-btn { opacity: 0.4; cursor: not-allowed; }
+
+  /* ---- Saídas previstas de hoje (cofre) ---- */
+  .nao-informar { display: flex; align-items: center; gap: 7px; font-size: 0.85rem; color: var(--text); font-weight: bold; margin-bottom: 10px; cursor: pointer; }
+  .nao-informar input { width: auto; margin: 0; }
+  .previsoes-off .field-row { opacity: 0.45; }
+  .prev-contas { background: var(--bg); border-radius: 8px; padding: 10px; margin-bottom: 12px; }
+  .switch-row { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: var(--text); font-weight: bold; cursor: pointer; margin: 0; }
+  .switch { position: relative; width: 38px; height: 22px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+  .switch .slider { position: absolute; inset: 0; background: #c3cad1; border-radius: 22px; transition: background .15s; }
+  .switch .slider::before { content: ""; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: transform .15s; }
+  .switch input:checked + .slider { background: var(--pink); }
+  .switch input:checked + .slider::before { transform: translateX(16px); }
+  .switch input:focus-visible + .slider { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .prev-contas-list { margin-top: 8px; font-size: 0.8rem; }
+  .prev-contas-list .readonly-row { padding: 3px 0; }
+  .prev-contas-list .readonly-row label, .prev-contas-list .readonly-row span { font-size: 0.8rem; }
+  .prev-contas-off .prev-contas-list { opacity: 0.45; }
+  .prev-contas-empty { color: var(--muted); font-style: italic; }
+
+  /* ---- Diálogo de confirmação próprio ---- */
+  .dlg-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .dlg-backdrop[hidden] { display: none; }
+  .dlg { background: var(--surface); color: var(--text); border-radius: 12px; padding: 20px 22px; max-width: 440px; width: 100%; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+  .dlg h2 { margin: 0 0 10px; font-size: 1.1rem; }
+  .dlg p { margin: 0 0 18px; font-size: 0.9rem; color: var(--muted); line-height: 1.45; }
+  .dlg-actions { display: flex; justify-content: flex-end; gap: 10px; }
+  .dlg-actions button { padding: 10px 16px; }
 </style>
 </head>
-<body class="step1">
+<body class="step0">
   <div class="page">
+    <section id="home">
+      <div class="home-brand">
+        <img class="home-logo" id="home-logo" alt="Farmácia do Trabalhador Capixaba">
+        <h1>Relatórios financeiros</h1>
+      </div>
+      <div class="home-card">
+        <p class="home-greeting" id="home-greeting">Olá!</p>
+        <label for="loja" class="home-label">Selecione a sua loja:</label>
+        <select id="loja">
+          <option value="Loja 01 – Maciel">Loja 01 – Maciel</option>
+          <option value="Loja 02 – Grechi">Loja 02 – Grechi</option>
+          <option value="Loja 03 – Pinheiros">Loja 03 – Pinheiros</option>
+          <option value="Loja 04 – Boa Esperança">Loja 04 – Boa Esperança</option>
+          <option value="Loja 05 – São Gabriel da Palha">Loja 05 – São Gabriel da Palha</option>
+          <option value="Loja 06 – Guriri">Loja 06 – Guriri</option>
+          <option value="Loja 07 – Jaguaré">Loja 07 – Jaguaré</option>
+          <option value="Loja 08 – Beira Rio">Loja 08 – Beira Rio</option>
+        </select>
+        <div class="home-buttons">
+          <button type="button" class="home-btn" id="btn-home-contas">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v5h5M10 12h6M10 16h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span>Relatório de contas a pagar</span>
+          </button>
+          <button type="button" class="home-btn home-btn-pink" id="btn-home-mov">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16V10M12 16V5M17 16v-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>Relatório de movimentações</span>
+          </button>
+        </div>
+        <p class="home-block-msg" id="home-block-msg" hidden></p>
+        <div class="home-footer">
+          <button type="button" class="secondary" id="btn-refazer">Refazer o formulário</button>
+        </div>
+      </div>
+    </section>
+
     <header class="top">
       <div class="eyebrow">FARMÁCIA DO TRABALHADOR CAPIXABA</div>
       <div class="header-top-row">
-        <h1>Relatório de movimentações</h1>
+        <h1 id="report-title">Relatório de movimentações</h1>
       </div>
       <div class="header-fields">
-        <div class="field">
-          <label for="loja">Loja</label>
-          <select id="loja">
-            <option value="Loja 01 – Maciel">Loja 01 – Maciel</option>
-            <option value="Loja 02 – Grechi">Loja 02 – Grechi</option>
-            <option value="Loja 03 – Pinheiros">Loja 03 – Pinheiros</option>
-            <option value="Loja 04 – Boa Esperança">Loja 04 – Boa Esperança</option>
-            <option value="Loja 05 – São Gabriel da Palha">Loja 05 – São Gabriel da Palha</option>
-            <option value="Loja 06 – São Mateus">Loja 06 – São Mateus</option>
-            <option value="Loja 07 – Jaguaré">Loja 07 – Jaguaré</option>
-            <option value="Loja 08 – Lázaro Beira Rio">Loja 08 – Lázaro Beira Rio</option>
-          </select>
+        <div class="field header-loja">
+          <label>Loja</label>
+          <div class="header-loja-name" id="header-loja-name"></div>
         </div>
-        <div class="field">
-          <label for="data-anterior">Data do dia anterior</label>
-          <input type="date" id="data-anterior">
-        </div>
-        <div class="field">
-          <label for="data-hoje">Data de hoje</label>
+        <div class="field header-date header-date-hoje">
+          <label for="data-hoje">Data do relatório</label>
           <input type="date" id="data-hoje">
+        </div>
+        <div class="field header-date header-date-anterior">
+          <label for="data-anterior">Data do relatório</label>
+          <input type="date" id="data-anterior">
         </div>
       </div>
     </header>
 
-    <p class="intro-step1">Preencha as saídas e depósitos previstos de hoje para gerar o relatório de contas a pagar e continuar para o relatório completo.</p>
-    <div id="step1-deposito-container"></div>
+    <p class="intro-step1">Preencha as saídas previstas de hoje para gerar o relatório de contas a pagar.</p>
     <div id="step1-box-container"></div>
 
     <div id="step1-obs-container">
@@ -401,6 +509,7 @@
         </div>
       </div>
     </div>
+
 
     <div id="step1-cofre-container"></div>
 
@@ -441,7 +550,8 @@
             <div class="ofx-upload-row">
               <div class="field ofx-bank-field">
                 <label for="ofx-bank-select">Banco</label>
-                <select id="ofx-bank-select">
+                <select id="ofx-bank-select" disabled>
+                  <option value="" id="ofx-bank-auto-opt">Identificado pelo arquivo</option>
                   <option value="sicredi">Sicredi</option>
                   <option value="itau">Itaú</option>
                   <option value="bradesco">Bradesco</option>
@@ -469,7 +579,8 @@
               </div>
               <button type="button" class="secondary ofx-add-btn" id="btn-ofx-add-file">Processar extrato</button>
             </div>
-            <div class="hint" id="ofx-hint">Selecione o banco e o arquivo exportado do internet banking. Um extrato por vez.</div>
+            <div class="hint ofx-bank-detect" id="ofx-bank-detect" hidden></div>
+            <div class="hint" id="ofx-hint">Selecione o arquivo exportado do internet banking; o banco é identificado automaticamente e só entram as transações da data do relatório. Um extrato por vez.</div>
           </div>
           <p id="ofx-status-msg"></p>
 
@@ -484,9 +595,10 @@
     </div>
 
     <div class="actions" id="actions-step1">
+      <div class="block-warning" id="contas-block-warning" hidden></div>
+      <button type="button" class="secondary" id="btn-voltar-step1">← Voltar</button>
       <button type="button" class="secondary" id="btn-clear-step1">Limpar formulário</button>
       <button type="button" class="pdf-btn" id="btn-img-contas">Baixar imagem</button>
-      <button type="button" class="primary" id="btn-continuar">Continuar</button>
     </div>
     <div class="actions" id="actions-step2">
       <button type="button" class="secondary" id="btn-voltar">← Voltar</button>
@@ -495,6 +607,16 @@
     </div>
     <p id="status-msg"></p>
     <div id="cat-popup" class="cat-popup" hidden></div>
+    <div class="dlg-backdrop" id="dlg" hidden>
+      <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-title">
+        <h2 id="dlg-title"></h2>
+        <p id="dlg-msg"></p>
+        <div class="dlg-actions">
+          <button type="button" class="secondary" id="dlg-cancel">Cancelar</button>
+          <button type="button" class="primary" id="dlg-ok">OK</button>
+        </div>
+      </div>
+    </div>
   </div>
 
 <script>
@@ -509,10 +631,14 @@
     { id: 'b_e_cielo', label: 'Recebíveis da Cielo' },
     { id: 'b_e_rede', label: 'Recebíveis da Rede' },
     { id: 'b_e_bolt', label: 'Recebíveis da Bolt' },
+    { id: 'b_e_brasilcard', label: 'Recebíveis da BrasilCard' },
     { id: 'b_e_alimentacao', label: 'Recebíveis de alimentação' },
-    { id: 'b_e_cashback', label: 'Cashback do Cartão de Todos' },
+    { id: 'b_e_cashback', label: 'Recebíveis do Cartão de Todos (Cashback)' },
     { id: 'b_e_pix', label: 'Vendas no pix' },
     { id: 'b_e_repasse', label: 'Repasse de fornecedor' },
+    { id: 'b_e_venda_trilhos', label: 'Venda de mercadoria (Trilhos)' },
+    { id: 'b_e_rendimentos', label: 'Rendimentos de aplicações financeiras' },
+    { id: 'b_e_emprestimos_lojas', label: 'Empréstimos das lojas' },
     { id: 'b_depositos', label: 'Depósitos (do cofre)', fixed: true },
     { id: 'b_transf_recebido', label: 'Total recebido', catLabel: 'Transferência entre contas', transfer: true }
   ];
@@ -526,16 +652,31 @@
     { id: 'b_s_salarios', label: 'Salários' },
     { id: 'b_s_ferias', label: 'Férias de funcionários' },
     { id: 'b_s_rescisao', label: 'Rescisão de funcionários' },
-    { id: 'b_s_marketing', label: 'Marketing' },
+    { id: 'b_s_fgts_rescisao', label: 'FGTS de rescisão' },
+    { id: 'b_s_premiacoes_monnera', label: 'Premiações do Monnera' },
+    { id: 'b_s_premiacoes', label: 'Premiações' },
+    { id: 'b_s_marketing', label: 'Marketing e publicidade' },
+    { id: 'b_s_servicos_juridicos', label: 'Serviços jurídicos' },
+    { id: 'b_s_honorarios', label: 'Honorários advocatícios' },
+    { id: 'b_s_locucao', label: 'Serviços de locução' },
+    { id: 'b_s_contabilidade', label: 'Contabilidade' },
     { id: 'b_s_manutencao', label: 'Manutenção da loja' },
+    { id: 'b_s_manutencao_veiculos', label: 'Manutenção de veículos' },
     { id: 'b_s_seguro_veiculos', label: 'Seguro de veículos' },
     { id: 'b_s_seguro_vida', label: 'Seguro de vida' },
     { id: 'b_s_plano_saude', label: 'Plano de saúde' },
+    { id: 'b_s_plano_odonto', label: 'Plano odontológico' },
     { id: 'b_s_abastecimento', label: 'Abastecimento' },
     { id: 'b_s_juros_iof', label: 'Juros e IOF' },
     { id: 'b_s_taxas_tarifas', label: 'Taxas e tarifas bancárias' },
+    { id: 'b_s_tarifas_pix', label: 'Tarifas de pix' },
     { id: 'b_s_cartao_empresarial', label: 'Cartão empresarial' },
     { id: 'b_s_devolucoes', label: 'Devoluções de vendas' },
+    { id: 'b_s_mercadorias', label: 'Mercadorias para revenda' },
+    { id: 'b_s_mercadorias_trilhos', label: 'Mercadorias para revenda (Trilhos)' },
+    { id: 'b_s_aplicacoes', label: 'Aplicações financeiras' },
+    { id: 'b_s_equipamentos', label: 'Compra de equipamentos e móveis' },
+    { id: 'b_s_emprestimos_lojas', label: 'Empréstimos para as lojas' },
     { id: 'b_transf_enviado', label: 'Total enviado', catLabel: 'Transferência entre contas', transfer: true }
   ];
   function catsToFields(cats) {
@@ -549,7 +690,7 @@
       heading: 'Movimentações Bancárias',
       boxes: [
         {
-          id: 'b-saldo-inicial', type: 'saldoInicial', title: 'SALDO ANTERIOR', dateTag: 'anterior', locked: true,
+          id: 'b-saldo-inicial', type: 'saldoInicial', title: 'SALDO ANTERIOR', dateTag: null, locked: true,
           fieldId: 'b_saldo_inicial', fieldLabel: 'Saldo anterior'
         },
         {
@@ -565,18 +706,18 @@
           totalId: 'b_total_saidas', totalLabel: 'Total de saídas bancárias'
         },
         {
-          id: 'b-transferencias', type: 'normal', title: 'TRANSFERÊNCIAS', dateTag: 'anterior', formOnly: true,
+          id: 'b-transferencias', type: 'normal', title: 'TRANSFERÊNCIAS ENTRE CONTAS', dateTag: 'anterior', formOnly: true,
           fields: [
             { id: 'b_transf_enviado', label: 'Total enviado', locked: true },
             { id: 'b_transf_recebido', label: 'Total recebido', locked: true }
           ]
         },
         {
-          id: 'b-saldo-atual', type: 'saldo', title: 'SALDO ATUAL', dateTag: 'anterior', light: true,
+          id: 'b-saldo-atual', type: 'saldo', title: 'SALDO FINAL', dateTag: 'anterior', light: true,
           saldoInicialId: 'b_saldo_inicial',
           entradasRef: 'b_total_entradas', entradasLabel: 'Entradas bancárias',
           saidasRef: 'b_total_saidas', saidasLabel: 'Saídas bancárias',
-          totalId: 'b_saldo_atual', totalLabel: 'Saldo atual das contas',
+          totalId: 'b_saldo_atual', totalLabel: 'Saldo final das contas',
           bankBalances: true
         }
       ]
@@ -586,7 +727,7 @@
       heading: 'Movimentações do Cofre',
       boxes: [
         {
-          id: 'c-saldo-inicial', type: 'saldoInicial', title: 'SALDO ANTERIOR', dateTag: 'anterior', signToggle: false,
+          id: 'c-saldo-inicial', type: 'saldoInicial', title: 'SALDO ANTERIOR', dateTag: null, signToggle: false,
           fieldId: 'c_saldo_inicial', fieldLabel: 'Saldo anterior'
         },
         {
@@ -608,27 +749,32 @@
         {
           id: 'c-despesas', type: 'listOnly', title: 'DESPESAS PAGAS NOS CAIXAS', dateTag: 'anterior',
           sublist: { id: 'despesas_adicionais', title: 'Despesas' },
-          totalId: 'despesas_total', totalLabel: 'Total de sangrias das despesas',
-          note: 'OBSERVAÇÃO: Os valores das sangrias de despesas feitas nos caixas não interferem no saldo do COFRE.'
+          totalId: 'despesas_total', totalLabel: 'Total das despesas',
+          note: 'As sangrias de despesas feitas nos caixas não interferem no saldo do COFRE'
         },
         {
-          id: 'c-saldo-atual', type: 'saldo', title: 'SALDO ATUAL', dateTag: 'anterior', light: true,
+          id: 'c-previsoes', type: 'normal', title: 'PREVISÕES DO COFRE', dateTag: null, light: true, formOnly: true,
+          considerarContas: true,
+          fields: []
+        },
+        {
+          id: 'c-saldo-atual', type: 'saldo', title: 'SALDO FINAL', dateTag: 'anterior', light: true, previsoes: true,
           saldoInicialId: 'c_saldo_inicial',
           entradasRef: 'c_total_entradas', entradasLabel: 'Entradas em dinheiro',
           saidasRef: 'c_total_saidas', saidasLabel: 'Saídas em dinheiro',
-          totalId: 'c_saldo_atual', totalLabel: 'Saldo atual do cofre',
+          totalId: 'c_saldo_atual', totalLabel: 'Saldo final do cofre',
           extras: [
-            { label: 'Saídas previstas do cofre', id: 'c_total_saidas_previstas', sign: '-' },
-            { label: 'Depósitos previstos', id: 'b_deposito_previsto_total', sign: '-' },
-            { label: 'Saldo previsto no cofre', id: 'c_saldo_previsto', sign: 'dyn', bold: true }
+            { kind: 'saidas', label: 'Saídas previstas do cofre', id: 'c_total_saidas_previstas', sign: '-', dateFrom: 'contas', listItems: 'c_outros_pag_prev' },
+            { kind: 'depositos', label: 'Depósitos previstos', id: 'b_deposito_previsto_total', sign: '-', dateFrom: 'contas' },
+            { kind: 'saldo', label: 'Saldo previsto no cofre', id: 'c_saldo_previsto', sign: 'dyn', bold: true }
           ]
         }
       ]
     }
   };
 
-  // Fica fora das colunas: só aparece na primeira tela (passo 1) e alimenta o
-  // PDF "Relatório de contas a pagar". Não faz parte do relatório de 2 colunas.
+  // Fica fora das colunas: só aparece na tela de contas a pagar (passo 1) e alimenta o
+  // relatório de contas a pagar. Não faz parte do relatório de 2 colunas.
   var STEP1_BOX = {
     id: 'b-saidas-previstas', type: 'normal', title: 'SAÍDAS PREVISTAS DO BANCO', dateTag: 'hoje', badge: true,
     fields: [
@@ -638,25 +784,21 @@
     totalId: 'b_total_saidas_previstas', totalLabel: 'Total de saídas previstas'
   };
 
+  // Saídas previstas do cofre: lançadas no contas a pagar; o relatório de movimentações
+  // pode considerá-las ou não (chave "Considerar" na caixa PREVISÕES DO COFRE).
   var STEP1_COFRE_BOX = {
     id: 'c-saidas-previstas', type: 'normal', title: 'SAÍDAS PREVISTAS DO COFRE', dateTag: 'hoje', badge: true,
-    fields: [],
-    sublist: { id: 'c_outros_pag_prev', title: 'Outros pagamentos' },
-    totalId: 'c_total_saidas_previstas', totalLabel: 'Total de saídas previstas'
-  };
-
-  var DEPOSITO_PREVISTO_BOX = {
-    id: 'b-deposito-previsto', type: 'normal', title: 'DEPÓSITOS PREVISTOS', dateTag: 'hoje', badge: true,
     fields: [
-      { id: 'b_deposito_previsto', label: 'Depósito previsto' }
+      { id: 'b_deposito_previsto', label: 'Depósitos previstos' }
     ],
-    totalId: 'b_deposito_previsto_total', totalLabel: 'Total de depósitos previstos'
+    sublist: { id: 'c_outros_pag_prev', title: 'Outros pagamentos' },
+    totalId: 'c_total_cofre_previsto', totalLabel: 'Total de saídas previstas'
   };
 
-  var ALL_BOXES = CONFIG.bancarias.boxes.concat(CONFIG.cofre.boxes).concat([STEP1_BOX, STEP1_COFRE_BOX, DEPOSITO_PREVISTO_BOX]);
+  var ALL_BOXES = CONFIG.bancarias.boxes.concat(CONFIG.cofre.boxes).concat([STEP1_BOX, STEP1_COFRE_BOX]);
   var ALL_SUBLIST_IDS = [];
   ALL_BOXES.forEach(function (b) { if (b.sublist) ALL_SUBLIST_IDS.push(b.sublist.id); });
-  var STEP1_SUBLIST_IDS = [STEP1_BOX, STEP1_COFRE_BOX, DEPOSITO_PREVISTO_BOX]
+  var STEP1_SUBLIST_IDS = [STEP1_BOX, STEP1_COFRE_BOX]
     .filter(function (b) { return b.sublist; }).map(function (b) { return b.sublist.id; });
   var IMPORT_ONLY_SUBLISTS = ALL_BOXES.filter(function (b) { return b.sublist && b.sublist.importOnly; }).map(function (b) { return b.sublist.id; });
   var SALDO_INICIAL_IDS = ALL_BOXES.filter(function (b) { return b.type === 'saldoInicial'; }).map(function (b) { return b.fieldId; });
@@ -691,6 +833,68 @@
   function pad2(n) { return String(n).padStart(2, '0'); }
   function todayStr() { var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
   function yesterdayStr() { var d = new Date(); d.setDate(d.getDate() - (d.getDay() === 1 ? 2 : 1)); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function isoOf(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function parseIso(iso) { var p = String(iso || '').split('-'); return p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2], 12) : null; }
+  // Próximo dia permitido no contas a pagar: amanhã; se hoje for sexta-feira, a segunda-feira.
+  function contasMaxStr() {
+    var d = new Date(); d.setHours(12);
+    d.setDate(d.getDate() + (d.getDay() === 5 ? 3 : 1));
+    return isoOf(d);
+  }
+  function easterDate(y) {
+    var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4,
+      f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30,
+      i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451),
+      month = Math.floor((h + l - 7 * m + 114) / 31), day = ((h + l - 7 * m + 114) % 31) + 1;
+    return new Date(y, month - 1, day, 12);
+  }
+  // Feriados nacionais (lei federal), incluindo a Sexta-feira Santa.
+  var FIXED_HOLIDAYS = {
+    '01-01': 'Confraternização Universal', '04-21': 'Tiradentes', '05-01': 'Dia do Trabalho',
+    '09-07': 'Independência do Brasil', '10-12': 'Nossa Senhora Aparecida', '11-02': 'Finados',
+    '11-15': 'Proclamação da República', '11-20': 'Dia Nacional de Zumbi e da Consciência Negra', '12-25': 'Natal'
+  };
+  function nationalHoliday(iso) {
+    var d = parseIso(iso); if (!d) return null;
+    var key = pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+    if (FIXED_HOLIDAYS[key]) return FIXED_HOLIDAYS[key];
+    var gf = easterDate(d.getFullYear()); gf.setDate(gf.getDate() - 2);
+    if (isoOf(gf) === iso) return 'Sexta-feira Santa';
+    return null;
+  }
+  function contasBlockReason(iso) {
+    var d = parseIso(iso); if (!d) return null;
+    if (d.getDay() === 6) return 'sábado';
+    if (d.getDay() === 0) return 'domingo';
+    var h = nationalHoliday(iso);
+    return h ? 'feriado nacional (' + h + ')' : null;
+  }
+
+  // Diálogo de confirmação próprio da página (o confirm nativo não funciona em todos os ambientes).
+  function confirmDialog(title, msg, okLabel) {
+    return new Promise(function (resolve) {
+      var dlg = document.getElementById('dlg');
+      var ok = document.getElementById('dlg-ok'), cancel = document.getElementById('dlg-cancel');
+      document.getElementById('dlg-title').textContent = title;
+      document.getElementById('dlg-msg').textContent = msg;
+      ok.textContent = okLabel || 'OK';
+      dlg.hidden = false;
+      ok.focus();
+      function done(v) {
+        dlg.hidden = true;
+        ok.removeEventListener('click', onOk); cancel.removeEventListener('click', onCancel);
+        dlg.removeEventListener('click', onBackdrop); document.removeEventListener('keydown', onKey);
+        resolve(v);
+      }
+      function onOk() { done(true); }
+      function onCancel() { done(false); }
+      function onBackdrop(e) { if (e.target === dlg) done(false); }
+      function onKey(e) { if (e.key === 'Escape') done(false); }
+      ok.addEventListener('click', onOk); cancel.addEventListener('click', onCancel);
+      dlg.addEventListener('click', onBackdrop); document.addEventListener('keydown', onKey);
+    });
+  }
+
   function formatDateBr(iso) {
     if (!iso) return '';
     var p = iso.split('-');
@@ -764,13 +968,19 @@
       '</div>';
   }
   function boxHTML(box, theme) {
-    var dateTagClass = box.type === 'saldoInicial' ? 'date-' + box.dateTag + '-tag-prefixed' : 'date-' + box.dateTag + '-tag';
-    var dateTagPlaceholder = box.type === 'saldoInicial' ? '(no início do dia --/--/----)' : '(--/--/----)';
+    var dateTagClass = 'date-' + box.dateTag + '-tag';
+    var dateTagPlaceholder = '(--/--/----)';
     var dateTagHtml = box.dateTag ? ' <span class="date-tag ' + dateTagClass + '">' + dateTagPlaceholder + '</span>' : '';
     var badgeHtml = box.badge ? '<span class="badge-previsao">PREVISÃO</span>' : '';
     var header = '<div class="box-header">' + box.title + dateTagHtml + badgeHtml + '</div>';
     var body = '';
     if (box.restoreLink) body += '<a href="#" class="restore-link">Mostrar campos ocultos</a>';
+    if (box.considerarContas) {
+      body += '<div class="prev-contas" id="prev-contas">' +
+        '<label class="switch-row"><span class="switch"><input type="checkbox" id="c_considerar_contas"><span class="slider"></span></span>' +
+        '<span>Considerar as saídas previstas do cofre do dia <b class="date-hoje-bold">--/--/----</b></span></label>' +
+        '<div class="prev-contas-list" id="prev-contas-list"></div></div>';
+    }
     if (box.type === 'saldoInicial') {
       var toggleDisabled = box.signToggle === false || box.locked;
       var lockedAttr = box.locked ? ' readonly title="Preenchido automaticamente pela importação de extrato"' : '';
@@ -786,7 +996,9 @@
       body += '<div class="readonly-row"><label>' + box.saidasLabel + '</label><span id="' + box.saidasRef + '-echo">R$ 0,00</span></div>';
       body += '<div class="total-row grand"><label>' + box.totalLabel + '</label><span id="' + box.totalId + '">R$ 0,00</span></div>';
       (box.extras || []).forEach(function (ex) {
-        body += '<div class="readonly-row extra-row' + (ex.bold ? ' bold' : '') + '"><label>' + ex.label + '</label><span id="' + ex.id + '-echo">R$ 0,00</span></div>';
+        var exDate = ex.dateFrom === 'contas' ? ' (<b class="date-hoje-bold">--/--/----</b>)' : (ex.dateFrom === 'machine' ? ' (<b class="date-machine-bold">--/--/----</b>)' : '');
+        var exLabel = ex.label + exDate;
+        body += '<div class="readonly-row extra-row previsao-extra' + (ex.bold ? ' bold' : '') + '"' + (ex.kind ? ' data-kind="' + ex.kind + '"' : '') + '><label>' + exLabel + '</label><span id="' + ex.id + '-echo">R$ 0,00</span></div>';
       });
       if (box.bankBalances) body += '<div class="bank-balance-lines" id="bank-balance-lines"></div>';
     } else if (box.type === 'previsto') {
@@ -813,15 +1025,14 @@
   function renderStep1Box() {
     document.getElementById('step1-box-container').innerHTML = boxHTML(STEP1_BOX, 'blue');
     document.getElementById('step1-cofre-container').innerHTML = boxHTML(STEP1_COFRE_BOX, 'pink');
-    document.getElementById('step1-deposito-container').innerHTML = boxHTML(DEPOSITO_PREVISTO_BOX, 'blue');
   }
   function renderSaldoGeral(s) {
     var geralNeg = s.totals.saldo_geral < 0;
-    var html = '<div class="box-header">SALDO INICIAL DE HOJE <span class="date-tag date-hoje-tag">(--/--/----)</span></div>' +
+    var html = '<div class="box-header">SALDO FINAL DO DIA <span class="date-tag date-anterior-tag">(--/--/----)</span></div>' +
       '<div class="box-body">' +
       '<div class="previsao-block">' +
-      '<div class="previsao-detail-row"><span>Saldo atual das contas</span><span>' + dynamicSignedFmt(s.totals.b_saldo_atual) + '</span></div>' +
-      '<div class="previsao-detail-row"><span>Saldo atual do cofre</span><span>' + dynamicSignedFmt(s.totals.c_saldo_atual) + '</span></div>' +
+      '<div class="previsao-detail-row"><span>Saldo final das contas</span><span>' + dynamicSignedFmt(s.totals.b_saldo_atual) + '</span></div>' +
+      '<div class="previsao-detail-row"><span>Saldo final do cofre</span><span>' + dynamicSignedFmt(s.totals.c_saldo_atual) + '</span></div>' +
       '<div class="previsao-result-row"><span>SALDO TOTAL</span><span>' + dynamicSignedFmt(s.totals.saldo_geral) + '</span></div>' +
       '</div>';
     var box = document.querySelector('#saldo-geral-container .saldo-geral-box');
@@ -924,6 +1135,7 @@
     totals.b_saldo_atual = values.b_saldo_inicial + totals.b_total_entradas - totals.b_total_saidas;
     totals.b_total_saidas_previstas = values.b_boletos_dda + sublists.b_outros_pag_prev.subtotal;
     totals.c_total_saidas_previstas = sublists.c_outros_pag_prev.subtotal;
+    totals.c_total_cofre_previsto = values.b_deposito_previsto + sublists.c_outros_pag_prev.subtotal;
     totals.saidas_previstas_total = totals.b_total_saidas_previstas + totals.c_total_saidas_previstas;
 
     totals.c_total_entradas = values.c_sangrias + sublists.c_outras_entradas.subtotal;
@@ -933,7 +1145,9 @@
     totals.despesas_total = sublists.despesas_adicionais.subtotal;
     totals.saldo_geral = totals.b_saldo_atual + totals.c_saldo_atual;
     totals.b_deposito_previsto_total = values.b_deposito_previsto;
-    totals.c_saldo_previsto = totals.c_saldo_atual - totals.c_total_saidas_previstas - values.b_deposito_previsto;
+    var considerarContas = considerarContasChecked();
+    var naoInformarDep = naoInformarChecked();
+    totals.c_saldo_previsto = totals.c_saldo_atual - (considerarContas ? totals.c_total_saidas_previstas : 0) - (naoInformarDep ? 0 : values.b_deposito_previsto);
     totals.resultado_dia = totals.saldo_geral - totals.b_total_saidas_previstas - totals.c_total_saidas_previstas;
 
     return {
@@ -941,14 +1155,52 @@
       dataAnterior: document.getElementById('data-anterior').value,
       dataHoje: document.getElementById('data-hoje').value,
       obsContasPagar: document.getElementById('obs_contas_pagar').value.trim(),
+      naoInformar: naoInformarChecked(),
+      considerarContas: considerarContasChecked(),
       values: values, sublists: sublists, totals: totals,
       bankBalances: ofxBankBalances(),
       hidden: currentHiddenIds()
     };
   }
 
+  // A chave "Considerar" vale para todas as previsões do cofre (saídas do contas a pagar e depósitos previstos).
+  function naoInformarChecked() { return !considerarContasChecked(); }
+  function considerarContasChecked() {
+    var cb = document.getElementById('c_considerar_contas');
+    return !!(cb && cb.checked);
+  }
+  function applyNaoInformar() {
+    var off = naoInformarChecked();
+    var considerar = considerarContasChecked();
+    var box = document.getElementById('box-c-previsoes');
+    if (box) {
+      box.classList.toggle('previsoes-off', off);
+      box.querySelectorAll('.field-row input').forEach(function (el) { el.disabled = off; });
+    }
+    var prev = document.getElementById('prev-contas');
+    if (prev) prev.classList.toggle('prev-contas-off', !considerar);
+    document.querySelectorAll('#box-c-saldo-atual .previsao-extra').forEach(function (row) {
+      var kind = row.getAttribute('data-kind');
+      var show = kind === 'saidas' ? considerar : (kind === 'depositos' ? !off : (considerar || !off));
+      row.style.display = show ? '' : 'none';
+    });
+  }
+  function renderPrevContasList(s) {
+    var el = document.getElementById('prev-contas-list');
+    if (!el) return;
+    var items = s.sublists.c_outros_pag_prev.items.filter(function (it) { return it.desc !== '' || it.val !== 0; });
+    if (s.values.b_deposito_previsto) items = [{ desc: 'Depósitos previstos', val: s.values.b_deposito_previsto }].concat(items);
+    if (!items.length) { el.innerHTML = '<div class="prev-contas-empty">Nenhuma saída prevista do cofre lançada no contas a pagar.</div>'; return; }
+    el.innerHTML = items.map(function (it) {
+      return '<div class="readonly-row"><label>' + escapeHtml(it.desc || '(sem descrição)') + '</label><span>' + fmt(it.val) + '</span></div>';
+    }).join('') + '<div class="readonly-row"><label><b>Total</b></label><span>' + fmt(s.totals.c_total_cofre_previsto) + '</span></div>';
+  }
+
   function recalc() {
     var s = getState();
+    applyNaoInformar();
+    renderPrevContasList(s);
+    updateContasBlock();
     function applyNegative(el, isNegative) {
       if (!el) return;
       el.classList.toggle('negative-value', isNegative);
@@ -996,18 +1248,21 @@
     var hoje = document.getElementById('data-hoje').value;
     var antTxt = ant ? '(' + formatDateBr(ant) + ')' : '(--/--/----)';
     var hojeTxt = hoje ? '(' + formatDateBr(hoje) + ')' : '(--/--/----)';
-    var antPrefixedTxt = ant ? '(no início do dia ' + formatDateBr(ant) + ')' : '(no início do dia --/--/----)';
+    var machineTxt = '(' + formatDateBr(todayStr()) + ')';
     document.querySelectorAll('.date-anterior-tag').forEach(function (el) { el.textContent = antTxt; });
     document.querySelectorAll('.date-hoje-tag').forEach(function (el) { el.textContent = hojeTxt; });
-    document.querySelectorAll('.date-anterior-tag-prefixed').forEach(function (el) { el.textContent = antPrefixedTxt; });
+    document.querySelectorAll('.date-machine-tag').forEach(function (el) { el.textContent = machineTxt; });
+    document.querySelectorAll('.date-machine-bold').forEach(function (el) { el.textContent = formatDateBr(todayStr()); });
+    document.querySelectorAll('.date-hoje-bold').forEach(function (el) { el.textContent = hoje ? formatDateBr(hoje) : '--/--/----'; });
   }
 
   // ================= Draft persistence (per-viewer convenience) =================
   var DRAFT_KEY = 'relatorio-movimentacoes-draft-v3';
+  var LOJA_KEY = 'relatorio-loja-escolhida';
   function saveDraft() {
     try {
       var s = getState();
-      var draft = { loja: s.loja, dataAnterior: s.dataAnterior, dataHoje: s.dataHoje, obsContasPagar: s.obsContasPagar, values: {}, sublists: {}, hidden: Object.keys(s.hidden), ofxImportLog: ofxImportLog };
+      var draft = { savedOn: todayStr(), naoInformar: s.naoInformar, considerarContas: s.considerarContas, loja: s.loja, dataAnterior: s.dataAnterior, dataHoje: s.dataHoje, obsContasPagar: s.obsContasPagar, values: {}, sublists: {}, hidden: Object.keys(s.hidden), ofxImportLog: ofxImportLog };
       Object.keys(s.values).forEach(function (k) { draft.values[k] = s.values[k]; });
       ALL_SUBLIST_IDS.forEach(function (id) { draft.sublists[id] = s.sublists[id].items; });
       localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
@@ -1018,10 +1273,16 @@
       var raw = localStorage.getItem(DRAFT_KEY);
       if (!raw) return false;
       var d = JSON.parse(raw);
-      if (d.loja) document.getElementById('loja').value = d.loja;
-      if (d.dataAnterior) document.getElementById('data-anterior').value = d.dataAnterior;
-      if (d.dataHoje) document.getElementById('data-hoje').value = d.dataHoje;
+      var LOJA_RENOMEADA = { 'Loja 06 – São Mateus': 'Loja 06 – Guriri', 'Loja 08 – Lázaro Beira Rio': 'Loja 08 – Beira Rio', 'Loja 08 – Nova Venécia': 'Loja 08 – Beira Rio' };
+      if (d.loja) document.getElementById('loja').value = LOJA_RENOMEADA[d.loja] || d.loja;
+      // Datas do rascunho só valem no mesmo dia em que foram gravadas; num dia novo,
+      // ficam as datas padrão da máquina (hoje e dia anterior).
+      if (d.savedOn === todayStr()) {
+        if (d.dataAnterior) document.getElementById('data-anterior').value = d.dataAnterior;
+        if (d.dataHoje) document.getElementById('data-hoje').value = d.dataHoje;
+      }
       if (d.obsContasPagar) document.getElementById('obs_contas_pagar').value = d.obsContasPagar;
+      // A chave "Considerar" das previsões do cofre não é restaurada: sempre começa desmarcada.
       if (d.ofxImportLog) ofxImportLog = d.ofxImportLog;
       Object.keys(d.values || {}).forEach(function (k) {
         var el = document.getElementById(k);
@@ -1126,8 +1387,8 @@
         doc.text(val, contentX + contentW, y, { align: 'right' });
       });
     }
-    detailOp('Saldo atual das contas', dynamicSignedFmt(state.totals.b_saldo_atual));
-    detailOp('Saldo atual do cofre', dynamicSignedFmt(state.totals.c_saldo_atual), 2.8);
+    detailOp('Saldo final das contas', dynamicSignedFmt(state.totals.b_saldo_atual));
+    detailOp('Saldo final do cofre', dynamicSignedFmt(state.totals.c_saldo_atual), 2.8);
     op(6.2, function (y) {
       doc.setDrawColor(210, 210, 210); doc.setLineWidth(0.25);
       if (doc.setLineDash) doc.setLineDash([1, 1]);
@@ -1147,7 +1408,7 @@
     doc.setFillColor(geralColor[0], geralColor[1], geralColor[2]);
     doc.rect(xGeral, yGeral, bandW, headerH, 'F');
     doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.setTextColor(255, 255, 255);
-    doc.text('SALDO INICIAL DE HOJE  (' + (formatDateBr(state.dataHoje) || '--/--/----') + ')', centerX, yGeral + 4.2, { align: 'center' });
+    doc.text('SALDO FINAL DO DIA  (' + (formatDateBr(state.dataAnterior) || '--/--/----') + ')', centerX, yGeral + 4.2, { align: 'center' });
     doc.setDrawColor(geralColor[0], geralColor[1], geralColor[2]); doc.setLineWidth(0.4);
     doc.rect(xGeral, yGeral, bandW, bandH);
 
@@ -1160,10 +1421,10 @@
     var bankNames = ofxImportLog.filter(function (e) { return !e.manual; }).map(function (e) { return e.bank; })
       .filter(function (v, i, a) { return a.indexOf(v) === i; });
     if (bankNames.length === 1) {
-      doc.text('Fonte: Extrato bancário do banco ' + bankNames[0], marginX, footerY + 4);
+      doc.text('Fonte: Extrato bancário do banco ' + bankNames[0] + '.', marginX, footerY + 4);
     } else if (bankNames.length > 1) {
       var bankList = bankNames.slice(0, -1).join(', ') + ' e ' + bankNames[bankNames.length - 1];
-      doc.text('Fontes: Extratos bancários dos bancos ' + bankList, marginX, footerY + 4);
+      doc.text('Fontes: Extratos bancários dos bancos ' + bankList + '.', marginX, footerY + 4);
     }
   }
 
@@ -1187,11 +1448,11 @@
   }
 
   function drawBox(doc, x, w, y, box, state, color, lightColor) {
-    var rowH = 5.1, padX = 2.5;
+    var rowH = 5.4, padX = 2.5;
     var boxStartY = y;
     var lines = [];
     function pushRow(label, value, opts) {
-      lines.push({ label: label, value: value, bold: !!(opts && opts.bold), indent: (opts && opts.indent) || 0, negative: !!(opts && opts.negative), muted: !!(opts && opts.muted), item: !!(opts && opts.item) });
+      lines.push({ label: label, value: value, bold: !!(opts && opts.bold), indent: (opts && opts.indent) || 0, negative: !!(opts && opts.negative), muted: !!(opts && opts.muted), item: !!(opts && opts.item), dateSuffix: (opts && opts.dateSuffix) || '' });
     }
 
     if (box.type === 'saldoInicial') {
@@ -1201,9 +1462,22 @@
       pushRow(box.entradasLabel, signedFmt('+', state.totals[box.entradasRef]));
       pushRow(box.saidasLabel, signedFmt('-', state.totals[box.saidasRef]));
       pushRow(box.totalLabel, fmt(state.totals[box.totalId]), { bold: true, negative: state.totals[box.totalId] < 0 });
-      (box.extras || []).forEach(function (ex) {
-        pushRow(ex.label, ex.sign === '-' ? signedFmt('-', state.totals[ex.id]) : dynamicSignedFmt(state.totals[ex.id]), { muted: true, bold: !!ex.bold });
-      });
+      {
+        (box.extras || []).forEach(function (ex) {
+          if (box.previsoes) {
+            var showEx = ex.kind === 'saidas' ? state.considerarContas : (ex.kind === 'depositos' ? !state.naoInformar : (state.considerarContas || !state.naoInformar));
+            if (!showEx) return;
+          }
+          var exDateTxt = ex.dateFrom === 'contas' ? formatDateBr(state.dataHoje) : (ex.dateFrom === 'machine' ? formatDateBr(todayStr()) : '');
+          pushRow(ex.label, ex.sign === '-' ? signedFmt('-', state.totals[ex.id]) : dynamicSignedFmt(state.totals[ex.id]),
+            { muted: true, bold: !!ex.bold, dateSuffix: exDateTxt });
+          if (ex.listItems && state.sublists[ex.listItems]) {
+            state.sublists[ex.listItems].items.filter(function (it) { return it.desc !== '' || it.val !== 0; }).forEach(function (it) {
+              pushRow(titleCaseIfAllCaps(it.desc) || '(sem descrição)', fmt(it.val), { muted: true, indent: 4 });
+            });
+          }
+        });
+      }
       if (box.bankBalances) {
         (state.bankBalances || []).forEach(function (bb) { pushRow(bb.label, fmt(bb.value), { muted: true }); });
       }
@@ -1231,14 +1505,15 @@
     var headerH = 6.2;
     lines.forEach(function (ln) {
       doc.setFont('helvetica', ln.bold ? 'bold' : 'normal');
-      doc.setFontSize(ln.muted ? 7.2 : (ln.bold ? 8.9 : 8.5));
+      doc.setFontSize(ln.muted ? 7.5 : (ln.bold ? 9.3 : 8.9));
+      if (ln.dateSuffix) ln.label = ln.label + ' (' + ln.dateSuffix + ')';
       var valW = ln.value !== '' ? doc.getTextWidth(String(ln.value)) : 0;
       var availW = w - padX * 2 - ln.indent - (valW ? valW + 4 : 0);
       ln.wrapped = doc.splitTextToSize(String(ln.label), Math.max(18, availW));
       if (!ln.wrapped.length) ln.wrapped = [''];
     });
     lines.forEach(function (ln, i) {
-      ln.lh = ln.muted ? 4.2 : rowH;
+      ln.lh = ln.muted ? 4.4 : rowH;
       ln.gap = (ln.muted && !(i > 0 && lines[i - 1].muted)) ? 1.5 : 0;
     });
     var noteLines = [];
@@ -1263,8 +1538,8 @@
     doc.setFillColor(headerColor[0], headerColor[1], headerColor[2]);
     doc.rect(x, boxStartY, w, headerH, 'F');
     var dateTxt = box.dateTag ? (box.dateTag === 'anterior' ? formatDateBr(state.dataAnterior) : formatDateBr(state.dataHoje)) : '';
-    var titleTxt = box.title + (dateTxt ? (box.type === 'saldoInicial' ? '  (no início do dia ' + dateTxt + ')' : '  (' + dateTxt + ')') : '');
-    var titleFontSize = 9.7;
+    var titleTxt = box.title + (dateTxt ? '  (' + dateTxt + ')' : '');
+    var titleFontSize = 10;
     doc.setFont('helvetica', 'bold'); doc.setFontSize(titleFontSize); doc.setTextColor(headerText[0], headerText[1], headerText[2]);
     var maxTitleW = w - padX * 2 - (box.badge ? 16 : 0);
     while (titleFontSize > 6 && doc.getTextWidth(titleTxt) > maxTitleW) {
@@ -1280,18 +1555,31 @@
     var ly = boxStartY + headerH + 3.9;
     lines.forEach(function (ln) {
       doc.setFont('helvetica', ln.bold ? 'bold' : 'normal');
-      doc.setFontSize(ln.muted ? 7.2 : (ln.bold ? 8.9 : 8.5));
+      doc.setFontSize(ln.muted ? 7.5 : (ln.bold ? 9.3 : 8.9));
       if (ln.muted) { doc.setTextColor(140, 140, 140); }
       else if (ln.negative) { doc.setTextColor(PALETTE.wine[0], PALETTE.wine[1], PALETTE.wine[2]); }
       else { doc.setTextColor(20, 20, 20); }
       ly += ln.gap;
-      ln.wrapped.forEach(function (wline, i) { doc.text(wline, x + padX + ln.indent, ly + i * ln.lh); });
+      if (ln.dateSuffix && ln.wrapped.length === 1) {
+        // Rótulo normal com só a data em negrito: "Texto (dd/mm/aaaa)"
+        var base = ln.label.slice(0, ln.label.length - ln.dateSuffix.length - 1);
+        var tx = x + padX + ln.indent;
+        doc.text(base, tx, ly);
+        tx += doc.getTextWidth(base);
+        doc.setFont('helvetica', 'bold');
+        doc.text(ln.dateSuffix, tx, ly);
+        tx += doc.getTextWidth(ln.dateSuffix);
+        doc.setFont('helvetica', ln.bold ? 'bold' : 'normal');
+        doc.text(')', tx, ly);
+      } else {
+        ln.wrapped.forEach(function (wline, i) { doc.text(wline, x + padX + ln.indent, ly + i * ln.lh); });
+      }
       if (ln.value !== '') doc.text(String(ln.value), x + w - padX, ly, { align: 'right' });
       var nxtLn = lines[lines.indexOf(ln) + 1];
       if (nxtLn) {
         var lastBase = ly + (Math.max(1, ln.wrapped.length) - 1) * ln.lh;
         var nextBase = lastBase + ln.lh + nxtLn.gap;
-        var capNext = (nxtLn.muted ? 7.2 : (nxtLn.bold ? 8.9 : 8.5)) * 0.3528 * 0.72;
+        var capNext = (nxtLn.muted ? 7.5 : (nxtLn.bold ? 9.3 : 8.9)) * 0.3528 * 0.72;
         var sepY = ((lastBase + 0.6) + (nextBase - capNext)) / 2;
         doc.setDrawColor(226, 226, 226); doc.setLineWidth(0.15);
         doc.line(x + padX + Math.min(ln.indent, nxtLn.indent), sepY, x + w - padX, sepY);
@@ -1396,9 +1684,9 @@
       boxOutline(top, light);
       y += 8;
     }
-    function collect(boletos, sublist) {
+    function collect(fixedVal, sublist, fixedLabel) {
       var rows = [];
-      if (boletos) rows.push({ desc: 'Boletos (DDA)', val: boletos });
+      if (fixedVal) rows.push({ desc: fixedLabel || 'Boletos (DDA)', val: fixedVal });
       (sublist.items || []).forEach(function (it) {
         if (it.desc !== '' || it.val !== 0) rows.push({ desc: it.desc || '(sem descrição)', val: it.val });
       });
@@ -1421,18 +1709,8 @@
     boxOutline(obsTop, false);
     y += 8;
 
-    var depTop = y;
-    boxTop('DEPÓSITOS PREVISTOS', false);
-    y += headerH + 9;
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(13.5); doc.setTextColor(20, 20, 20);
-    doc.text('Total a ser depositado', textL, y);
-    doc.text(fmt(state.totals.b_deposito_previsto_total), textR, y, { align: 'right' });
-    y += 5;
-    boxOutline(depTop, false);
-    y += 8;
-
-    var cofreRows = collect(0, state.sublists.c_outros_pag_prev);
-    if (cofreRows.length) saidasBox('SAÍDAS PREVISTAS DO COFRE', true, cofreRows, state.totals.c_total_saidas_previstas);
+    var cofreRows = collect(state.values.b_deposito_previsto, state.sublists.c_outros_pag_prev, 'Depósitos previstos');
+    if (cofreRows.length) saidasBox('SAÍDAS PREVISTAS DO COFRE', true, cofreRows, state.totals.c_total_cofre_previsto);
 
 
     var footerY = fitFooterToContent ? (y + 8) : 289;
@@ -1603,9 +1881,49 @@
     if (msg && kind !== 'error') statusTimer = setTimeout(function () { el.textContent = ''; el.className = ''; }, 5000);
   }
 
+  function updateContasBlock() {
+    // Tela inicial: botão do contas a pagar bloqueado em sábado, domingo e feriado nacional (data da máquina).
+    var homeBtn = document.getElementById('btn-home-contas');
+    var homeMsg = document.getElementById('home-block-msg');
+    var todayReason = contasBlockReason(todayStr());
+    if (homeBtn) {
+      homeBtn.disabled = !!todayReason;
+      homeMsg.hidden = !todayReason;
+      homeMsg.textContent = todayReason ? 'O relatório de contas a pagar não está disponível hoje: ' + todayReason + '.' : '';
+    }
+    // Tela de contas a pagar: download bloqueado se a data do relatório cair nesses dias.
+    var imgBtn = document.getElementById('btn-img-contas');
+    var warn = document.getElementById('contas-block-warning');
+    var dHoje = document.getElementById('data-hoje').value;
+    var reason = dHoje ? contasBlockReason(dHoje) : null;
+    if (imgBtn) {
+      imgBtn.disabled = !!reason;
+      warn.hidden = !reason;
+      warn.textContent = reason ? 'Não é possível baixar o relatório de contas a pagar com a data ' + formatDateBr(dHoje) + ': é ' + reason + '.' : '';
+    }
+  }
+
+  function applyContasDateLimits(forceToday) {
+    var el = document.getElementById('data-hoje');
+    var min = todayStr(), max = contasMaxStr();
+    el.min = min; el.max = max;
+    if (forceToday || (el.value !== min && el.value !== max)) el.value = min;
+  }
+
+  function updateHome() {
+    var h = new Date().getHours();
+    document.getElementById('home-greeting').textContent = h < 12 ? 'Bom dia!' : (h < 18 ? 'Boa tarde!' : 'Boa noite!');
+    document.getElementById('header-loja-name').textContent = document.getElementById('loja').value;
+    updateContasBlock();
+  }
+
+  var STEP_TITLES = { 0: 'Relatórios financeiros', 1: 'Relatório de contas a pagar', 2: 'Relatório de movimentações', 3: 'Relatório de movimentações' };
   function goToStep(n) {
-    document.body.classList.remove('step1', 'step2', 'step3');
+    document.body.classList.remove('step0', 'step1', 'step2', 'step3');
     document.body.classList.add('step' + n);
+    document.getElementById('report-title').textContent = STEP_TITLES[n];
+    document.title = STEP_TITLES[n];
+    if (n === 0) updateHome();
     window.scrollTo(0, 0);
   }
 
@@ -1657,6 +1975,10 @@
     var body = idx >= 0 ? raw.slice(idx) : raw;
     var lines = body.split(/\r\n|\r|\n/);
     var out = [];
+    // Tags que têm fechamento em algum lugar do arquivo são "containers"; uma tag sem
+    // valor e sem fechamento (ex.: <MEMO> vazio) vira tag vazia em vez de quebrar a leitura.
+    var closers = {};
+    body.replace(/^\s*<\/([A-Za-z0-9.]+)>\s*$/gm, function (m, t) { closers[t.toUpperCase()] = true; return m; });
     function esc(s) { return s.replace(/&(?!amp;|lt;|gt;|quot;|apos;|#\d+;)/g, '&amp;'); }
     for (var i = 0; i < lines.length; i++) {
       var line = lines[i].trim();
@@ -1665,7 +1987,7 @@
       var m = line.match(/^<([A-Za-z0-9.]+)>(.*)$/);
       if (m) {
         var tag = m[1], rest = m[2];
-        if (rest === '') { out.push('<' + tag + '>'); continue; }
+        if (rest === '') { out.push(closers[tag.toUpperCase()] ? '<' + tag + '>' : '<' + tag + '></' + tag + '>'); continue; }
         var closeMatch = rest.match(/^([\s\S]*)<\/([A-Za-z0-9.]+)>$/);
         if (closeMatch) { out.push('<' + tag + '>' + esc(closeMatch[1]) + '</' + closeMatch[2] + '>'); continue; }
         out.push('<' + tag + '>' + esc(rest) + '</' + tag + '>');
@@ -1676,6 +1998,12 @@
     return '<OFXROOT>' + out.join('') + '</OFXROOT>';
   }
 
+  // Valores do OFX: alguns bancos (ex.: Bradesco) usam vírgula como separador decimal ("173,60").
+  function ofxParseAmount(raw) {
+    var v = String(raw || '').trim().replace(/\s/g, '');
+    if (v.indexOf(',') !== -1) v = v.replace(/\./g, '').replace(',', '.');
+    return parseFloat(v);
+  }
   function ofxIsBalanceMarker(desc) {
     var norm = String(desc || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
     return /^\s*SALDO\b/.test(norm);
@@ -1686,17 +2014,22 @@
     var nodes = doc.getElementsByTagName('STMTTRN');
     var out = [];
     var skippedBalanceMarkers = 0;
+    var balanceMarkers = [];
     for (var i = 0; i < nodes.length; i++) {
       var el = nodes[i];
       var g = function (tag) { var n = el.getElementsByTagName(tag)[0]; return n ? (n.textContent || '').trim() : ''; };
-      var amt = parseFloat(g('TRNAMT'));
+      var amt = ofxParseAmount(g('TRNAMT'));
       if (isNaN(amt)) continue;
       var name = g('NAME') || g('PAYEE');
       var memo = g('MEMO');
       var desc = name;
       if (memo && memo !== name) desc = desc ? desc + ' - ' + memo : memo;
       desc = desc || '(sem descrição)';
-      if (ofxIsBalanceMarker(desc)) { skippedBalanceMarkers++; continue; }
+      if (ofxIsBalanceMarker(desc)) {
+        skippedBalanceMarkers++;
+        balanceMarkers.push({ date: g('DTPOSTED').slice(0, 8), desc: desc, amount: amt });
+        continue;
+      }
       out.push({
         date: g('DTPOSTED').slice(0, 8),
         desc: desc,
@@ -1705,6 +2038,7 @@
       });
     }
     out.skippedBalanceMarkers = skippedBalanceMarkers;
+    out.balanceMarkers = balanceMarkers;
     return out;
   }
 
@@ -1726,6 +2060,60 @@
     };
   }
 
+  // Identifica o banco pelo próprio arquivo: código COMPE em <BANKID> e, se faltar,
+  // o nome da instituição em <ORG>/<FID> ou no conteúdo do arquivo.
+  var OFX_BANK_CODES = { '341': 'itau', '237': 'bradesco', '21': 'banestes', '748': 'sicredi', '756': 'sicoob' };
+  var OFX_BANK_NAMES = [
+    { re: /SICREDI/, id: 'sicredi' },
+    { re: /SICOOB|BANCOOB/, id: 'sicoob' },
+    { re: /ITAU|ITAÚ/, id: 'itau' },
+    { re: /BRADESCO/, id: 'bradesco' },
+    { re: /BANESTES/, id: 'banestes' }
+  ];
+  function ofxDetectBank(rawText) {
+    function g(tag) { var m = String(rawText).match(new RegExp('<' + tag + '>\\s*([^<\\r\\n]*)', 'i')); return m ? m[1].trim() : ''; }
+    var code = g('BANKID').replace(/\D/g, '').replace(/^0+/, '');
+    if (OFX_BANK_CODES[code]) return OFX_BANK_CODES[code];
+    var names = (g('ORG') + ' ' + g('FID')).toUpperCase();
+    var hit = OFX_BANK_NAMES.filter(function (b) { return b.re.test(names); })[0];
+    if (hit) return hit.id;
+    var head = String(rawText).slice(0, 4000).toUpperCase();
+    hit = OFX_BANK_NAMES.filter(function (b) { return b.re.test(head); })[0];
+    return hit ? hit.id : null;
+  }
+  var ofxDetectedBankId = null;
+  // No modo "Arquivo OFX" o banco é sempre o identificado pelo arquivo (seletor travado);
+  // no modo "Sem movimentações" o usuário escolhe o banco.
+  function ofxShowDetectedBank(state) {
+    var el = document.getElementById('ofx-bank-detect');
+    var sel = document.getElementById('ofx-bank-select');
+    el.classList.remove('not-found');
+    sel.disabled = true;
+    sel.value = (state === 'found') ? ofxDetectedBankId : '';
+    if (state === 'none') { el.hidden = true; el.textContent = ''; return; }
+    el.hidden = false;
+    if (state === 'found') {
+      el.textContent = 'Banco identificado pelo arquivo: ' + ofxBankLabel(ofxDetectedBankId) + '.';
+    } else {
+      el.classList.add('not-found');
+      el.textContent = 'Não foi possível identificar o banco por esse arquivo. Confirme se é o extrato OFX exportado do internet banking.';
+    }
+  }
+  function ofxSetBankSelectForMode(mode) {
+    var sel = document.getElementById('ofx-bank-select');
+    var autoOpt = document.getElementById('ofx-bank-auto-opt');
+    if (mode === 'manual') {
+      autoOpt.hidden = true; autoOpt.disabled = true;
+      sel.disabled = false;
+      if (!sel.value) sel.value = OFX_BANKS[0].id;
+      document.getElementById('ofx-bank-detect').hidden = true;
+    } else {
+      autoOpt.hidden = false; autoOpt.disabled = false;
+      var hasFile = document.getElementById('ofx-file-input').files.length > 0;
+      ofxShowDetectedBank(!hasFile ? 'none' : (ofxDetectedBankId ? 'found' : 'notfound'));
+    }
+  }
+
   async function ofxReadFileText(file) {
     var buf = await file.arrayBuffer();
     var text = new TextDecoder('utf-8').decode(buf);
@@ -1737,26 +2125,89 @@
 
   var ofxImportLog = [];
 
+  // ---- Empresas do grupo (dados públicos: CNPJ e trechos da razão social) ----
+  // Usadas para reconhecer Pix/transferências entre contas da própria loja, entre lojas e para Alpha/Soberano.
+  var GROUP_COMPANIES = [
+    { key: '01', cnpj: '28386809000112', names: ['LAZARO E MACI', 'LAZARO MACI', 'LIMA E MACIE'] },
+    { key: '02', cnpj: '35341605000120', names: ['LAZARO E GRECHI', 'LAZARO GRECHI'] },
+    { key: '03', cnpj: '39855693000130' },
+    { key: '04', cnpj: '39855693000210' },
+    { key: '06', cnpj: '39855693000300' },
+    { key: '05', cnpj: '53278265000112' },
+    { key: '07', cnpj: '53278265000201' },
+    { key: '08', cnpj: '53278265000384' },
+    { key: 'alpha', cnpj: '47223504000134', names: ['FTC EMPREENDIMENTOS'] },
+    { key: 'soberano', cnpj: '64217877000111', names: ['SOBERANO EMPREENDIMEN', 'SOBERANO'] }
+  ];
+  // Razões sociais compartilhadas por mais de uma loja (pelo nome não dá para saber qual delas).
+  var GROUP_SHARED_NAMES = [
+    { keys: ['03', '04', '06'], names: ['LAZARO E VALANI', 'LAZARO E VAL', 'LAZARO VAL'] },
+    { keys: ['05', '07', '08'], names: ['LAZARO E LAZARO'] }
+  ];
+  function currentLojaKey() {
+    var m = String(document.getElementById('loja').value || '').match(/Loja\s+(\d\d)/i);
+    return m ? m[1] : null;
+  }
+  // Retorna o destino para movimentações com empresas do grupo, ou null se não se aplica.
+  function ofxGroupDest(rawDesc, isEntrada) {
+    var d = String(rawDesc || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase()
+      .replace(/&/g, ' E ').replace(/\s+/g, ' ');
+    var own = currentLojaKey();
+    var transf = isEntrada ? 'b_transf_recebido' : 'b_transf_enviado';
+    var outras = isEntrada ? 'outras_entradas' : 'outras_saidas';
+    // Só a própria loja vira Transferência entre contas. Outras lojas (empréstimo, repasse de
+    // mercadoria/Trilhos etc.), Alpha e Soberano vão para Outras entradas/saídas: o usuário classifica.
+    function destFor(key) {
+      return key === own ? transf : outras;
+    }
+    // 1) CNPJ na descrição (14 dígitos, com ou sem pontuação)
+    var cnpjs = (d.match(/\d{2}\.?\d{3}\.?\d{3}[\/ ]?\d{4}-?\d{2}/g) || []).map(function (c) { return c.replace(/\D/g, ''); });
+    for (var i = 0; i < cnpjs.length; i++) {
+      var hit = GROUP_COMPANIES.filter(function (c) { return c.cnpj === cnpjs[i]; })[0];
+      if (hit) return destFor(hit.key);
+    }
+    // 2) Pix "MESMA TIT." sem CNPJ: repasse da mesma titularidade → Outras entradas/saídas
+    if (d.indexOf('MESMA TIT') !== -1) return outras;
+    // 3) Nome da empresa
+    for (var j = 0; j < GROUP_COMPANIES.length; j++) {
+      var c = GROUP_COMPANIES[j];
+      if ((c.names || []).some(function (n) { return d.indexOf(n) !== -1; })) return destFor(c.key);
+    }
+    for (var k = 0; k < GROUP_SHARED_NAMES.length; k++) {
+      var g = GROUP_SHARED_NAMES[k];
+      if (g.names.some(function (n) { return d.indexOf(n) !== -1; })) {
+        // Razão social compartilhada: não dá para saber se é a própria loja → Outras entradas/saídas.
+        return outras;
+      }
+    }
+    return null;
+  }
+
   function ofxSuggestDest(desc, isEntrada) {
+    var groupDest = ofxGroupDest(desc, isEntrada);
+    if (groupDest) return groupDest;
     var d = (desc || '').toUpperCase();
     var has = function (s) { return d.indexOf(s) !== -1; };
+    // "REDE" só como palavra (ou REDECARD): evita casar com "CREDENCIADOR", "CREDITO" etc.
+    var hasRede = /(^|[^A-Z])REDE([^A-Z]|$)/.test(d) || has('REDECARD');
     if (isEntrada) {
       if (has('DEP') || has('DEPOSITO') || has('DEPÓSITO')) return 'b_depositos';
       if (has('RECEBIMENTO') && has('PIX') && has('BOLT')) return 'b_e_pix';
       if (has('PIX') && has('CIELO')) return 'b_e_pix';
-      if (has('PIX') && has('REDE')) return 'b_e_pix';
+      if (has('PIX') && hasRede) return 'b_e_pix';
       if (has('CIELO')) return 'b_e_cielo';
-      if (has('REDE')) return 'b_e_rede';
+      if (hasRede) return 'b_e_rede';
       if (has('BOLT')) return 'b_e_bolt';
-      if (has('MAIS TODOS')) return 'b_e_cashback';
+      if (has('MAIS TODOS') || has('MAISTODOS')) return 'b_e_cashback';
+      if (has('RENTAB')) return 'b_e_rendimentos';
       if (has('ALELO') || has('VR') || has('PLUXEE') || has('SODEXO') || has('COMPROCARD') ||
         has('VALECARD') || has('NIAP') || has('TICKET') || has('CABAL') || has('UP BRASIL') ||
         has('GREENCARD') || has('VALEMAIS')) return 'b_e_alimentacao';
       if (has('PIX')) return 'b_e_pix';
       return 'outras_entradas';
     } else {
-      if (has('SEFAZ') || has('ICMS') || has('RECEITA FEDERAL') || has('IMPOSTOS') || has('IMPOSTO')) return 'b_s_impostos';
-      if (has('BOLETO')) return 'b_boletos_dda_pago';
+      if (has('SEFAZ') || has('ICMS') || has('RECEITA FEDERAL') || has('IMPOSTOS') || has('IMPOSTO') || has('MINISTERIO DA FAZENDA')) return 'b_s_impostos';
+      if (has('BOLETO') || (has('PAGTO') && has('COBRANCA'))) return 'b_boletos_dda_pago';
       if (has('PIX') && (has('DEVOLUCAO') || has('DEVOLUÇÃO') || has('ESTORNO'))) return 'b_s_devolucoes';
       if (has('DEB') && has('FATURA')) return 'b_s_cartao_empresarial';
       return 'outras_saidas';
@@ -1767,27 +2218,21 @@
   var ofxCurrentMeta = null;
   var ofxImportSeq = 0;
 
+  // O saldo inicial do dia é sempre digitado pelo usuário; o saldo final do dia é SEMPRE calculado
+  // (saldo inicial + entradas − saídas do dia). Nenhum saldo informado pelo extrato é usado.
   function ofxRenderTable() {
     var area = document.getElementById('ofx-transactions-area');
     if (!ofxTxns.length) { area.innerHTML = ''; ofxUpdateSummary(); return; }
     var meta = ofxCurrentMeta || {};
-    var hasLedger = typeof meta.ledgerBal === 'number';
     var entradas = 0, saidas = 0;
     ofxTxns.forEach(function (t) { if (t.amount >= 0) entradas += t.amount; else saidas += Math.abs(t.amount); });
-    var saldoInicialCalc = hasLedger ? (meta.ledgerBal - entradas + saidas) : null;
 
     var html = '<div class="ofx-table">';
-    if (meta.ledgerMismatch) {
-      html += '<div class="ofx-ledger-warning">O extrato traz o saldo em ' + (ofxFormatDateBr(meta.ledgerDate) || 'outra data') +
-        ', um dia diferente do período das transações (' + (ofxFormatDateBr(meta.date) || '-') +
-        '). Esse saldo não corresponde ao fim do dia do extrato, então não foi usado — informe o saldo inicial manualmente; o saldo final é calculado a partir dele.</div>';
-    }
     html += '<div class="ofx-saldo-row">' +
-      '<span class="ofx-saldo-label">Saldo inicial do extrato</span>' +
+      '<span class="ofx-saldo-label">Saldo inicial do dia ' + ofxFormatDateBr(meta.date) + '</span>' +
       '<div class="ofx-saldo-value-wrap">' +
-      '<button type="button" class="sign-toggle"' + (hasLedger ? ' disabled' : '') + ' data-target="ofx-saldo-inicial-input" id="ofx-saldo-inicial-sign">' +
-      (hasLedger && saldoInicialCalc < 0 ? '\u2212' : '+') + '</button>' +
-      '<input type="text" inputmode="decimal" class="money-input" id="ofx-saldo-inicial-input"' + (hasLedger ? ' readonly' : '') + ' placeholder="0,00">' +
+      '<button type="button" class="sign-toggle" data-target="ofx-saldo-inicial-input" id="ofx-saldo-inicial-sign">+</button>' +
+      '<input type="text" inputmode="decimal" class="money-input" id="ofx-saldo-inicial-input" placeholder="0,00">' +
       '</div>' +
       '<span class="ofx-saldo-dest">\u2192 Saldo anterior (bancárias)</span>' +
       '</div>';
@@ -1803,38 +2248,27 @@
         '<input type="text" class="ofx-txn-dest cat-input" data-idx="' + i + '" data-dest="' + t.dest + '" value="' + escapeHtml(destLabel) + '" placeholder="Digite para pesquisar" autocomplete="off" spellcheck="false">' +
         '</div>';
     });
-    if (hasLedger) {
-      html += '<div class="ofx-saldo-row">' +
-        '<span class="ofx-saldo-label">Saldo final do extrato</span>' +
-        '<span class="ofx-saldo-value-readonly">' + fmt(meta.ledgerBal) + '</span>' +
-        '<span class="ofx-saldo-dest">(informativo)</span>' +
-        '</div>';
-    } else {
-      html += '<div class="ofx-saldo-row">' +
-        '<span class="ofx-saldo-label">Saldo final do extrato</span>' +
-        '<span class="ofx-saldo-value-readonly" id="ofx-saldo-final-computed">' + dynamicSignedFmt(entradas - saidas) + '</span>' +
-        '<span class="ofx-saldo-dest">(calculado: saldo inicial + entradas − saídas)</span>' +
-        '</div>';
-    }
+    html += '<div class="ofx-saldo-row">' +
+      '<span class="ofx-saldo-label">Saldo final do dia ' + ofxFormatDateBr(meta.date) + '</span>' +
+      '<span class="ofx-saldo-value-readonly" id="ofx-saldo-final-computed">\u2013</span>' +
+      '<span class="ofx-saldo-dest">(calculado: saldo inicial + entradas − saídas)</span>' +
+      '</div>';
     html += '</div>';
     area.innerHTML = html;
 
     var siInput = document.getElementById('ofx-saldo-inicial-input');
-    if (hasLedger) {
-      siInput.value = formatMasked(Math.abs(saldoInicialCalc));
-      siInput.dataset.sign = saldoInicialCalc < 0 ? '-1' : '1';
-    } else {
-      attachMoneyMask(siInput);
-      var finalEl = document.getElementById('ofx-saldo-final-computed');
-      var updateFinal = function () {
-        var sign = siInput.dataset.sign === '-1' ? -1 : 1;
-        var si = (parseBr(siInput.value) || 0) * sign;
-        finalEl.textContent = dynamicSignedFmt(si + entradas - saidas);
-      };
-      siInput.addEventListener('input', updateFinal);
-      var signBtn = document.getElementById('ofx-saldo-inicial-sign');
-      if (signBtn) signBtn.addEventListener('click', function () { setTimeout(updateFinal, 0); });
-    }
+    var signBtn = document.getElementById('ofx-saldo-inicial-sign');
+    attachMoneyMask(siInput);
+    var finalEl = document.getElementById('ofx-saldo-final-computed');
+    var updateFinal = function () {
+      if (siInput.value.trim() === '') { finalEl.textContent = '\u2013'; return; }
+      var sign = siInput.dataset.sign === '-1' ? -1 : 1;
+      var si = (parseBr(siInput.value) || 0) * sign;
+      finalEl.textContent = dynamicSignedFmt(si + entradas - saidas);
+    };
+    siInput.addEventListener('input', updateFinal);
+    signBtn.addEventListener('click', function () { setTimeout(updateFinal, 0); });
+    updateFinal();
     ofxUpdateSummary();
   }
 
@@ -1967,9 +2401,10 @@
     document.getElementById('btn-ofx-add-file').hidden = mode !== 'file';
     document.getElementById('ofx-manual-ant-field').hidden = mode !== 'manual';
     document.getElementById('ofx-manual-fin-field').hidden = mode !== 'manual';
+    ofxSetBankSelectForMode(mode);
     document.getElementById('ofx-hint').textContent = mode === 'manual'
       ? 'Use quando o banco não gera o arquivo OFX por falta de movimentações. Informe apenas o saldo anterior; o saldo final é igual, pois não houve movimentações.'
-      : 'Selecione o banco e o arquivo exportado do internet banking. Um extrato por vez.';
+      : 'Selecione o arquivo exportado do internet banking; o banco é identificado automaticamente e só entram as transações da data do relatório. Um extrato por vez.';
     document.getElementById('btn-ofx-apply').disabled = mode === 'file' ? !ofxTxns.length : false;
     ofxSetStatus('', '');
   }
@@ -2027,6 +2462,7 @@
     document.getElementById('ofx-transactions-area').innerHTML = '';
     document.getElementById('ofx-summary-area').innerHTML = '';
     document.getElementById('ofx-file-input').value = '';
+    ofxDetectedBankId = null; ofxShowDetectedBank('none');
     document.getElementById('ofx-upload-area').style.display = '';
     ofxClearManual();
     ofxSetMode('file');
@@ -2120,15 +2556,25 @@
     });
 
     document.getElementById('btn-ofx-add-file').addEventListener('click', async function () {
-      var bankId = document.getElementById('ofx-bank-select').value;
       var fileInput = document.getElementById('ofx-file-input');
       var file = fileInput.files && fileInput.files[0];
       if (!file) { ofxSetStatus('Selecione um arquivo .ofx primeiro.', 'error'); return; }
+      try { ofxDetectedBankId = ofxDetectBank(await ofxReadFileText(file)); } catch (e) { ofxDetectedBankId = null; }
+      if (!ofxDetectedBankId) {
+        ofxShowDetectedBank('notfound');
+        ofxSetStatus('Não foi possível identificar o banco por esse arquivo, então ele não pode ser importado.', 'error');
+        return;
+      }
+      ofxShowDetectedBank('found');
+      var bankId = ofxDetectedBankId;
       var alreadyImported = ofxImportLog.some(function (e) { return e.bankId === bankId; });
       if (alreadyImported) {
         ofxSetStatus('Já foi importado um extrato de ' + ofxBankLabel(bankId) + ' nesta sessão. Limpe o formulário para importar novamente.', 'error');
         return;
       }
+      var reportIso = document.getElementById('data-anterior').value;
+      if (!reportIso) { ofxSetStatus('Informe a data do relatório antes de processar o extrato.', 'error'); return; }
+      var reportDay = reportIso.replace(/-/g, '');
       try {
         var text = await ofxReadFileText(file);
         var xmlText = ofxToXmlText(text);
@@ -2136,13 +2582,28 @@
         if (!txns || (!txns.length && !txns.skippedBalanceMarkers)) { ofxSetStatus('Nenhum lançamento encontrado nesse arquivo.', 'error'); return; }
         if (!txns.length) { ofxSetStatus('Esse arquivo só traz marcadores de saldo (não transações) — nada para importar.', 'error'); return; }
         var meta = ofxParseStatementMeta(xmlText);
-        ofxCurrentBankId = bankId;
-        ofxCurrentMeta = meta;
-        ofxTxns = []; ofxSeenKeys = {};
+        // Só entram as transações da data do relatório; as de outras datas são ignoradas.
+        var seen = {}, unique = [];
         txns.forEach(function (t) {
           var key = t.fitid || (t.date + '|' + t.desc + '|' + t.amount);
-          if (ofxSeenKeys[key]) return;
-          ofxSeenKeys[key] = true;
+          if (seen[key]) return;
+          seen[key] = true;
+          unique.push(t);
+        });
+        var dayTxns = unique.filter(function (t) { return t.date === reportDay; });
+        var otherCount = unique.length - dayTxns.length;
+        if (!dayTxns.length) {
+          ofxSetStatus('Nenhuma transação foi localizada neste extrato para a data do relatório (' + formatDateBr(reportIso) + ').', 'error');
+          return;
+        }
+        // O saldo inicial do dia é SEMPRE digitado pelo usuário; nenhum saldo do arquivo é usado
+        // (nem LEDGERBAL, nem linhas "SALDO ANTERIOR"). O saldo final é calculado pelas transações do dia.
+        meta.ledgerBal = null; meta.ledgerMismatch = false;
+        meta.date = reportDay;
+        ofxCurrentBankId = bankId;
+        ofxCurrentMeta = meta;
+        ofxTxns = []; ofxSeenKeys = seen;
+        dayTxns.forEach(function (t) {
           t.bankId = bankId;
           t.dest = ofxSuggestDest(t.desc, t.amount >= 0);
           ofxTxns.push(t);
@@ -2150,22 +2611,26 @@
         ofxRenderTable();
         document.getElementById('ofx-upload-area').style.display = 'none';
 
-        var msg = ofxTxns.length + ' lançamento(s) de ' + ofxBankLabel(bankId) + ' processado(s).';
+        var msg = ofxTxns.length + ' lançamento(s) de ' + ofxBankLabel(bankId) + ' em ' + formatDateBr(reportIso) + ' processado(s).';
+        if (otherCount) msg += ' ' + otherCount + ' lançamento(s) de outras datas ignorado(s).';
         if (txns.skippedBalanceMarkers) {
-          msg += ' (' + txns.skippedBalanceMarkers + ' marcador(es) de saldo ignorado(s), não são transações.)';
+          msg += ' (' + txns.skippedBalanceMarkers + ' linha(s) de saldo não contada(s) como transação.)';
         }
-        var antDate = document.getElementById('data-anterior').value;
-        var dateWarn = '';
-        if (meta.date && antDate && meta.date !== antDate.replace(/-/g, '')) {
-          dateWarn = ' Atenção: a data do extrato (' + ofxFormatDateBr(meta.date) + ') é diferente da data definida como dia anterior (' + formatDateBr(antDate) + ') — revise antes de continuar.';
-        }
-        ofxSetStatus(msg + dateWarn, dateWarn ? 'error' : 'success');
+        ofxSetStatus('', '');   // sem aviso de sucesso ao processar; só erros aparecem aqui
       } catch (e) {
         ofxSetStatus('Não foi possível ler esse arquivo. Confirme que é um extrato .ofx válido.', 'error');
       }
     });
 
     wireCategoryCombo();
+
+    document.getElementById('ofx-file-input').addEventListener('change', async function () {
+      var file = this.files && this.files[0];
+      ofxDetectedBankId = null;
+      if (!file) { ofxShowDetectedBank('none'); return; }
+      try { ofxDetectedBankId = ofxDetectBank(await ofxReadFileText(file)); } catch (e) { ofxDetectedBankId = null; }
+      ofxShowDetectedBank(ofxDetectedBankId ? 'found' : 'notfound');
+    });
 
     document.getElementById('btn-ofx-cancel').addEventListener('click', function () {
       ofxResetImport();
@@ -2181,8 +2646,14 @@
       if (b) ofxSetMode(b.getAttribute('data-mode'));
     });
 
-    document.getElementById('btn-ofx-apply').addEventListener('click', function () {
+    document.getElementById('btn-ofx-apply').addEventListener('click', async function () {
       if (ofxMode === 'manual') { ofxApplyManual(); return; }
+      var siCheck = document.getElementById('ofx-saldo-inicial-input');
+      if (!siCheck || siCheck.value.trim() === '') {
+        ofxSetStatus('Preencha o saldo inicial do dia antes de adicionar o extrato.', 'error');
+        if (siCheck) siCheck.focus();
+        return;
+      }
       ofxSyncDestsFromDom();
       var uid = 'imp' + (++ofxImportSeq);
       var sums = {};
@@ -2304,7 +2775,23 @@
       if (e.target.matches('input, select, textarea')) { recalc(); saveDraft(); }
     });
     document.body.addEventListener('change', function (e) {
+      if (e.target.id === 'data-hoje') {
+        var dh = e.target.value;
+        if (dh !== todayStr() && dh !== contasMaxStr()) {
+          applyContasDateLimits(true);
+          setStatus('No relatório de contas a pagar, escolha a data de hoje ou a do próximo dia (' + formatDateBr(contasMaxStr()) + ').', 'error');
+        }
+      }
       if (e.target.id === 'data-anterior' || e.target.id === 'data-hoje') updateDateTags();
+      if (e.target.id === 'data-anterior' && ofxTxns.length && document.body.classList.contains('step3')) {
+        // As transações foram filtradas pela data anterior; com a data nova, o extrato precisa ser processado de novo.
+        ofxResetImport();
+        ofxSetStatus('A data do relatório mudou. Selecione e processe o extrato novamente.', 'error');
+      }
+      if (e.target.id === 'loja') {
+        try { localStorage.setItem(LOJA_KEY, e.target.value); } catch (err) { /* ignore */ }
+        document.getElementById('header-loja-name').textContent = e.target.value;
+      }
       if (e.target.matches('input, select, textarea')) { recalc(); saveDraft(); }
     });
 
@@ -2331,11 +2818,12 @@
     }
 
     // Limpa só a tela em que o usuário está: 'step1' (contas a pagar) ou 'step2' (movimentações).
-    // Loja e datas ficam no cabeçalho, compartilhados pelas duas telas, e não são alterados.
+    // A loja não é alterada; as duas datas do cabeçalho voltam ao padrão da máquina
+    // (hoje e dia anterior — sábado, se hoje for segunda-feira).
     function performClear(scope) {
       var step1 = scope === 'step1';
       var rootSelector = step1
-        ? '#step1-deposito-container, #step1-box-container, #step1-obs-container, #step1-cofre-container'
+        ? '#step1-box-container, #step1-obs-container, #step1-cofre-container'
         : '#col-bancarias, #col-cofre';
       document.querySelectorAll(rootSelector).forEach(function (root) {
         root.querySelectorAll('input[type="text"]').forEach(function (i) { i.value = ''; });
@@ -2354,6 +2842,8 @@
       } else {
         ofxImportLog = []; ofxCurrentBankId = null; ofxCurrentMeta = null;
         renderImportLog();
+        var cbCons = document.getElementById('c_considerar_contas');
+        if (cbCons) cbCons.checked = false;
         SALDO_INICIAL_IDS.forEach(function (fid) {
           var el = document.getElementById(fid);
           if (el) delete el.dataset.sign;
@@ -2361,6 +2851,10 @@
           if (toggle) { toggle.textContent = '+'; toggle.classList.remove('negative'); }
         });
       }
+      document.getElementById('data-hoje').value = todayStr();
+      document.getElementById('data-anterior').value = yesterdayStr();
+      applyContasDateLimits(true);
+      updateDateTags();
       recalc();
       saveDraft();
       setStatus('', '');
@@ -2372,6 +2866,7 @@
     document.getElementById('btn-img-contas').addEventListener('click', async function () {
       setStatus('', '');
       var state = getState();
+      if (contasBlockReason(state.dataHoje)) { updateContasBlock(); return; }
       if (!state.loja || !state.dataHoje) {
         setStatus('Selecione a loja e a data de hoje antes de baixar a imagem.', 'error');
         return;
@@ -2388,16 +2883,30 @@
       setStatus(res.cancelled ? 'Download cancelado.' : (res.msg || ''), res.ok ? 'success' : 'error');
     });
 
-    document.getElementById('btn-continuar').addEventListener('click', function () {
+    document.getElementById('btn-home-contas').addEventListener('click', function () {
+      if (contasBlockReason(todayStr())) return;
       setStatus('', '');
-      var state = getState();
-      goToStep(2);
-      recalc();
-      saveDraft();
-    });
-
-    document.getElementById('btn-voltar').addEventListener('click', function () {
+      applyContasDateLimits(true);   // ao entrar, a data volta sempre para hoje
+      updateDateTags();
       goToStep(1);
+      recalc(); saveDraft();
+    });
+    document.getElementById('btn-home-mov').addEventListener('click', function () {
+      setStatus('', '');
+      goToStep(2);
+      recalc(); saveDraft();
+    });
+    document.getElementById('btn-voltar').addEventListener('click', function () { setStatus('', ''); goToStep(0); });
+    document.getElementById('btn-voltar-step1').addEventListener('click', function () { setStatus('', ''); goToStep(0); });
+
+    document.getElementById('btn-refazer').addEventListener('click', async function () {
+      var ok = await confirmDialog('Refazer o formulário?',
+        'Os dois formulários (contas a pagar e movimentações) serão apagados, incluindo os extratos importados. A loja escolhida é mantida.',
+        'Apagar e refazer');
+      if (!ok) return;
+      performClear('step1');
+      performClear('step2');
+      setStatus('Formulários apagados. Escolha o relatório para começar.', 'success');
     });
 
     document.getElementById('btn-img').addEventListener('click', async function () {
@@ -2440,6 +2949,14 @@
   document.getElementById('data-anterior').value = yesterdayStr();
   document.getElementById('data-hoje').value = todayStr();
   var hadDraft = loadDraft();
+  try {
+    var savedLoja = localStorage.getItem(LOJA_KEY);
+    var LOJA_RENOMEADA_HOME = { 'Loja 06 – São Mateus': 'Loja 06 – Guriri', 'Loja 08 – Lázaro Beira Rio': 'Loja 08 – Beira Rio', 'Loja 08 – Nova Venécia': 'Loja 08 – Beira Rio' };
+    if (savedLoja) document.getElementById('loja').value = LOJA_RENOMEADA_HOME[savedLoja] || savedLoja;
+  } catch (e) { /* ignore */ }
+  if (!document.getElementById('loja').value) document.getElementById('loja').selectedIndex = 0;
+  applyContasDateLimits(false);
+  try { document.getElementById('home-logo').src = LOGO_DATA_URL; } catch (e) { /* logo opcional */ }
   ALL_SUBLIST_IDS.forEach(function (id) {
     if (IMPORT_ONLY_SUBLISTS.indexOf(id) === -1 && document.querySelectorAll('#' + id + '-list .sub-row').length === 0) addSubRow(id);
   });
@@ -2450,6 +2967,7 @@
   updateDateTags();
   updateRestoreLinks();
   recalc();
+  goToStep(0);
 })();
 </script>
 </body>
