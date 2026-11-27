@@ -1903,6 +1903,15 @@
     }
   }
 
+  // Relatório de movimentações: só datas anteriores a hoje (nem hoje, nem dias seguintes).
+  function movMaxStr() { var d = new Date(); d.setHours(12); d.setDate(d.getDate() - 1); return isoOf(d); }
+  function applyMovDateLimits() {
+    var el = document.getElementById('data-anterior');
+    el.max = movMaxStr();
+    if (!el.value || el.value > el.max) { el.value = yesterdayStr(); return true; }
+    return false;
+  }
+
   function applyContasDateLimits(forceToday) {
     var el = document.getElementById('data-hoje');
     var min = todayStr(), max = contasMaxStr();
@@ -2782,6 +2791,15 @@
           setStatus('No relatório de contas a pagar, escolha a data de hoje ou a do próximo dia (' + formatDateBr(contasMaxStr()) + ').', 'error');
         }
       }
+      if (e.target.id === 'data-anterior') {
+        var movMsg = 'No relatório de movimentações, escolha uma data anterior a hoje.';
+        if (applyMovDateLimits()) {
+          if (document.body.classList.contains('step3')) ofxSetStatus(movMsg, 'error'); else setStatus(movMsg, 'error');
+        } else {
+          if (document.getElementById('status-msg').textContent === movMsg) setStatus('', '');
+          if (document.getElementById('ofx-status-msg').textContent === movMsg) ofxSetStatus('', '');
+        }
+      }
       if (e.target.id === 'data-anterior' || e.target.id === 'data-hoje') updateDateTags();
       if (e.target.id === 'data-anterior' && ofxTxns.length && document.body.classList.contains('step3')) {
         // As transações foram filtradas pela data anterior; com a data nova, o extrato precisa ser processado de novo.
@@ -2854,6 +2872,7 @@
       document.getElementById('data-hoje').value = todayStr();
       document.getElementById('data-anterior').value = yesterdayStr();
       applyContasDateLimits(true);
+      applyMovDateLimits();
       updateDateTags();
       recalc();
       saveDraft();
@@ -2956,6 +2975,7 @@
   } catch (e) { /* ignore */ }
   if (!document.getElementById('loja').value) document.getElementById('loja').selectedIndex = 0;
   applyContasDateLimits(false);
+  applyMovDateLimits();
   try { document.getElementById('home-logo').src = LOGO_DATA_URL; } catch (e) { /* logo opcional */ }
   ALL_SUBLIST_IDS.forEach(function (id) {
     if (IMPORT_ONLY_SUBLISTS.indexOf(id) === -1 && document.querySelectorAll('#' + id + '-list .sub-row').length === 0) addSubRow(id);
